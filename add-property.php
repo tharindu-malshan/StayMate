@@ -1,10 +1,23 @@
 <?php
+
 require_once __DIR__ . '/auth/form.php';
+
 requireLogin();
+
+// Only owners can access this page
 if ($_SESSION['role'] !== 'owner') {
     http_response_code(403);
     exit('Only property owners can open this page.');
 }
+
+// Connect to database
+require_once __DIR__ . '/includes/db.php';
+
+// Get room types
+$roomTypes = $conn->query(
+    "SELECT room_type_id, type_name FROM room_types"
+);
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -22,10 +35,18 @@ if ($_SESSION['role'] !== 'owner') {
         <div class="form-header">
             <i class="fa-solid fa-building-circle-arrow-right"></i>
             <h2>Add New Property</h2>
-            <p>Preview your listing before publishing is available.</p>
+            <p>Add your property details and submit for approval.</p>
         </div>
+<?php require __DIR__ . '/parts/messages.php'; ?>
 
-        <form id="listing-form">
+    <form id="listing-form"
+                action="owner/add_property_process.php"
+                method="post">
+
+                <input type="hidden"
+                        name="csrf_token"
+                        value="<?= escape($_SESSION['csrf_token']) ?>">
+        
             <div class="input-group">
                 <label for="title">Title</label>
                 <input type="text" id="title" name="title" placeholder="e.g. Sunny Single Room near University" required>
@@ -43,13 +64,19 @@ if ($_SESSION['role'] !== 'owner') {
                 </div>
                 <div class="input-group">
                     <label for="roomtype">Room Type</label>
-                    <select id="roomtype" name="roomtype" required>
-                        <option value="" disabled selected>Select type</option>
-                        <option value="Single">Single</option>
-                        <option value="Shared">Shared</option>
-                        <option value="Apartment">Apartment</option>
-                        <option value="Hostel">Hostel</option>
-                    </select>
+                        <select id="roomtype" name="roomtype" required>
+
+                            <option value="">Select type</option>
+
+                            <?php while ($room = $roomTypes->fetch_assoc()): ?>
+
+                                <option value="<?= escape($room['room_type_id']) ?>">
+                                    <?= escape($room['type_name']) ?>
+                                </option>
+
+                            <?php endwhile; ?>
+
+                        </select>
                 </div>
             </div>
 
@@ -58,28 +85,41 @@ if ($_SESSION['role'] !== 'owner') {
                     <label for="genderPreference">Gender Preference</label>
                     <select id="genderPreference" name="genderPreference" required>
                         <option value="" disabled selected>Select</option>
-                        <option value="Male">Male Only</option>
-                        <option value="Female">Female Only</option>
-                        <option value="Mixed">Mixed</option>
+                        <option value="boys">Male Only</option>
+                        <option value="girls">Female Only</option>
+                        <option value="any">Mixed</option>
                     </select>
                 </div>
                 <div class="input-group">
                     <label for="availabilityStatus">Availability Status</label>
                     <select id="availabilityStatus" name="availabilityStatus" required>
-                        <option value="Available">Available</option>
-                        <option value="Booked">Booked</option>
+                        <option value="available">Available</option>
+                        <option value="occupied">Booked</option>
                     </select>
                 </div>
             </div>
 
             <div class="row">
+
                 <div class="input-group">
                     <label for="city">City</label>
                     <input type="text" id="city" name="city" placeholder="Nugegoda" required>
                 </div>
+
                 <div class="input-group">
                     <label for="district">District</label>
                     <input type="text" id="district" name="district" placeholder="Colombo" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="address">Property Address</label>
+                    <input type="text"
+                            id="address"
+                            name="address"
+                            placeholder="Enter the full property address"
+                            maxlength="255"
+                            required>
+
                 </div>
             </div>
 
@@ -94,11 +134,13 @@ if ($_SESSION['role'] !== 'owner') {
                 </div>
             </div>
 
-            <button type="submit" class="submit-btn">
-                <i class="fa-solid fa-plus"></i> Preview listing
-            </button>
+                <button type="submit" class="submit-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add Property
+
+                </button>
         </form>
-        <p id="preview" role="status"></p>
 
         <a href="dashboard.php" class="back-link">
             <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
@@ -106,13 +148,7 @@ if ($_SESSION['role'] !== 'owner') {
     </div>
 
     <script>
-        document.getElementById('listing-form').addEventListener('submit', function (event) {
-            event.preventDefault();
-            const fields = event.currentTarget.elements;
-            document.getElementById('preview').textContent =
-                'Preview: ' + fields.title.value + ' in ' + fields.city.value +
-                ' — LKR ' + fields.price.value + ' per month. Listing has not been saved.';
-        });
+
     </script>
 </body>
 </html>

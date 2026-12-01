@@ -93,20 +93,33 @@ $roomTypes = $conn->query(
                 <div class="input-group">
                     <label for="availabilityStatus">Availability Status</label>
                     <select id="availabilityStatus" name="availabilityStatus" required>
-                        <option value="Available">Available</option>
-                        <option value="Booked">Booked</option>
+                        <option value="available">Available</option>
+                        <option value="occupied">Booked</option>
                     </select>
                 </div>
             </div>
 
             <div class="row">
+
                 <div class="input-group">
                     <label for="city">City</label>
                     <input type="text" id="city" name="city" placeholder="Nugegoda" required>
                 </div>
+
                 <div class="input-group">
                     <label for="district">District</label>
                     <input type="text" id="district" name="district" placeholder="Colombo" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="address">Property Address</label>
+                    <input type="text"
+                            id="address"
+                            name="address"
+                            placeholder="Enter the full property address"
+                            maxlength="255"
+                            required>
+
                 </div>
             </div>
 
@@ -121,9 +134,12 @@ $roomTypes = $conn->query(
                 </div>
             </div>
 
-            <button type="submit" class="submit-btn">
-                <i class="fa-solid fa-plus"></i> Preview listing
-            </button>
+                <button type="submit" class="submit-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add Property
+
+                </button>
         </form>
         <p id="preview" role="status"></p>
 

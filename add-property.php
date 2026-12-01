@@ -85,9 +85,9 @@ $roomTypes = $conn->query(
                     <label for="genderPreference">Gender Preference</label>
                     <select id="genderPreference" name="genderPreference" required>
                         <option value="" disabled selected>Select</option>
-                        <option value="Male">Male Only</option>
-                        <option value="Female">Female Only</option>
-                        <option value="Mixed">Mixed</option>
+                        <option value="boys">Male Only</option>
+                        <option value="girls">Female Only</option>
+                        <option value="any">Mixed</option>
                     </select>
                 </div>
                 <div class="input-group">

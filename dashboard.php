@@ -18,13 +18,20 @@ requireLogin();
 
     <main class="container">
         <div class="welcome">
-            <div><h1>Welcome, <?= escape($_SESSION['user_name']) ?></h1>
-            <p>You are signed in to StayMate.</p></div>
-            <span class="role-badge"><?= escape(ucfirst($_SESSION['role'])) ?></span>
+            <div>
+                <h1>Welcome, 
+                    <?= escape($_SESSION['user_name']) ?>
+                </h1>
+            <p>You are signed in to StayMate.</p>
+        </div>
+            <span class="role-badge">
+                <?= escape(ucfirst($_SESSION['role'])) ?>
+            </span>
         </div>
         <div class="action-grid">
             <a class="action-card" href="profile.php">My profile</a>
             <a class="action-card" href="properties.php">Browse properties</a>
+            
             <?php if ($_SESSION['role'] === 'owner'): ?>
                 <a class="action-card" href="add-property.php">Preview a property listing</a>
             <?php endif; ?>

@@ -6,10 +6,7 @@
 //Make text safe to display
     function escape($value)
 {
-    return htmlspecialchars(
-        (string)$value,
-        ENT_QUOTES | ENT_SUBSTITUTE,
-        'UTF-8'
+    return htmlspecialchars((string)$value,ENT_QUOTES | ENT_SUBSTITUTE,'UTF-8'
     );
 }
 //Get value from form. 

@@ -37,8 +37,16 @@ $roomTypes = $conn->query(
             <h2>Add New Property</h2>
             <p>Add your property details and submit for approval.</p>
         </div>
+<?php require __DIR__ . '/parts/messages.php'; ?>
 
-        <form id="listing-form">
+    <form id="listing-form"
+                action="owner/add_property_process.php"
+                method="post">
+
+                <input type="hidden"
+                        name="csrf_token"
+                        value="<?= escape($_SESSION['csrf_token']) ?>">
+        
             <div class="input-group">
                 <label for="title">Title</label>
                 <input type="text" id="title" name="title" placeholder="e.g. Sunny Single Room near University" required>

@@ -35,7 +35,7 @@ $roomTypes = $conn->query(
         <div class="form-header">
             <i class="fa-solid fa-building-circle-arrow-right"></i>
             <h2>Add New Property</h2>
-            <p>Preview your listing before publishing is available.</p>
+            <p>Add your property details and submit for approval.</p>
         </div>
 
         <form id="listing-form">

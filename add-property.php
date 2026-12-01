@@ -1,10 +1,23 @@
 <?php
+
 require_once __DIR__ . '/auth/form.php';
+
 requireLogin();
+
+// Only owners can access this page
 if ($_SESSION['role'] !== 'owner') {
     http_response_code(403);
     exit('Only property owners can open this page.');
 }
+
+// Connect to database
+require_once __DIR__ . '/includes/db.php';
+
+// Get room types
+$roomTypes = $conn->query(
+    "SELECT room_type_id, type_name FROM room_types"
+);
+
 ?>
 <!DOCTYPE html>
 <html lang="en">

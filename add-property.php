@@ -64,13 +64,19 @@ $roomTypes = $conn->query(
                 </div>
                 <div class="input-group">
                     <label for="roomtype">Room Type</label>
-                    <select id="roomtype" name="roomtype" required>
-                        <option value="" disabled selected>Select type</option>
-                        <option value="Single">Single</option>
-                        <option value="Shared">Shared</option>
-                        <option value="Apartment">Apartment</option>
-                        <option value="Hostel">Hostel</option>
-                    </select>
+                        <select id="roomtype" name="roomtype" required>
+
+                            <option value="">Select type</option>
+
+                            <?php while ($room = $roomTypes->fetch_assoc()): ?>
+
+                                <option value="<?= escape($room['room_type_id']) ?>">
+                                    <?= escape($room['type_name']) ?>
+                                </option>
+
+                            <?php endwhile; ?>
+
+                        </select>
                 </div>
             </div>
 

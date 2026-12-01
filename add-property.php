@@ -141,7 +141,6 @@ $roomTypes = $conn->query(
 
                 </button>
         </form>
-        <p id="preview" role="status"></p>
 
         <a href="dashboard.php" class="back-link">
             <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
@@ -149,13 +148,7 @@ $roomTypes = $conn->query(
     </div>
 
     <script>
-        document.getElementById('listing-form').addEventListener('submit', function (event) {
-            event.preventDefault();
-            const fields = event.currentTarget.elements;
-            document.getElementById('preview').textContent =
-                'Preview: ' + fields.title.value + ' in ' + fields.city.value +
-                ' — LKR ' + fields.price.value + ' per month. Listing has not been saved.';
-        });
+
     </script>
 </body>
 </html>

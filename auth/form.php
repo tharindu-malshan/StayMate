@@ -1,4 +1,3 @@
-
 <?php
 // include the session file
     require_once __DIR__ . '/../includes/session.php';

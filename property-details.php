@@ -1,13 +1,62 @@
 <?php
+
 require_once __DIR__ . '/auth/form.php';
-$properties = require __DIR__ . '/sample/properties.php';
-$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-if (!$id || !isset($properties[$id])) {
+require_once __DIR__ . '/includes/db.php';
+
+// Get property ID from the URL
+$id = filter_input(
+    INPUT_GET,
+    'id',
+    FILTER_VALIDATE_INT
+);
+
+// Validate property ID
+if (!$id || $id < 1) {
+
     http_response_code(404);
-    exit('Room not found. <a href="properties.php">Browse properties</a>');
+    exit('Property not found.');
 }
-$room = $properties[$id];
+
+// Get property details
+$sql = "SELECT
+            properties.*,
+            room_types.type_name
+
+        FROM properties
+
+        INNER JOIN room_types
+        ON properties.room_type_id = room_types.room_type_id
+
+        INNER JOIN users
+        ON properties.owner_id = users.user_id
+
+        WHERE properties.property_id = ?
+        AND properties.approval_status = 'approved'
+        AND properties.is_deleted = 0
+        AND users.role = 'owner'
+        AND users.is_blocked = 0";
+
+// Prepare query
+$query = $conn->prepare($sql);
+
+// Add property ID
+$query->bind_param('i', $id);
+
+// Execute query
+$query->execute();
+
+// Get the property
+$room = $query->get_result()->fetch_assoc();
+
+// Check whether the property exists
+if (!$room) {
+
+    http_response_code(404);
+    exit('Property not found.');
+}
+
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>

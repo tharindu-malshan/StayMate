@@ -81,7 +81,7 @@ if (!$room) {
             <div class="detail-body">
                 <div class="detail-header">
                     <h1 id="propTitle"><?= escape($room['title']) ?></h1>
-                    <div class="price-tag" id="propPrice">LKR <?= number_format($room['price']) ?> <span>/month</span></div>
+                    <div class="price-tag" id="propPrice">LKR <?= number_format($room['monthly_rent']) ?> <span>/month</span></div>
                 </div>
 
                 <div class="info-grid">
@@ -91,22 +91,21 @@ if (!$room) {
                     </div>
                     <div class="info-item">
                         <strong>Room Type</strong>
-                        <i class="fa-solid fa-bed"></i> <span id="propRoom"><?= escape($room['type']) ?></span>
+                        <i class="fa-solid fa-bed"></i> <span id="propRoom"><?= escape($room['type_name']) ?></span>
                     </div>
                     <div class="info-item">
                         <strong>Gender Preference</strong>
-                        <i class="fa-solid fa-venus-mars"></i> <span id="propGender"><?= escape($room['gender']) ?></span>
+                        <i class="fa-solid fa-venus-mars"></i> <span id="propGender"><?= escape($room['gender_preference']) ?></span>
                     </div>
                     <div class="info-item">
                         <strong>Availability</strong>
-                        <i class="fa-solid fa-circle-check"></i> <span id="propStatus"><?= escape($room['status']) ?></span>
+                        <i class="fa-solid fa-circle-check"></i> <span id="propStatus"><?= escape($room['availability']) ?></span>
                     </div>
                 </div>
 
                 <h3 style="margin-bottom:10px;">Description</h3>
                 <p class="description" id="propDesc"><?= escape($room['description']) ?></p>
 
-                <p>Sample listing</p>
             </div>
         </div>
 

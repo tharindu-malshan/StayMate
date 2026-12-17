@@ -62,6 +62,58 @@ body {
     gap: 15px;
 }
 
+#photo-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.photo-thumbnail {
+    position: relative;
+    display: flex;
+}
+
+.photo-thumbnail button {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid white;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    font: 20px/1 Arial, sans-serif;
+    cursor: pointer;
+}
+
+.photo-thumbnail button:hover {
+    background: #b91c1c;
+}
+
+.saved-photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+}
+.saved-photos input[type="checkbox"] {
+    width: auto;
+}
+.saved-photos img {
+    display: block;
+    margin-bottom: 5px;
+}
+.saved-photos img,
+#photo-preview img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
 .submit-btn {
     width: 100%;
     padding: 14px;

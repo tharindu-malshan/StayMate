@@ -32,6 +32,21 @@ body { background: #f5f7fb; color: #333; min-height: 100vh; }
     overflow: hidden;
     box-shadow: 0 5px 25px rgba(0,0,0,0.08);
 }
+.detail-img:has(a) {
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 4px;
+}
+.detail-img a {
+    flex: 1 0 65%;
+    height: 100%;
+}
+.detail-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 .detail-img {
     height: 280px;
     background: linear-gradient(135deg, #a18cd1, #fbc2eb);

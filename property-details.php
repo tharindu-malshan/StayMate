@@ -55,6 +55,12 @@ if (!$room) {
     exit('Property not found.');
 }
 
+$images = $conn->prepare(
+    'SELECT image_path FROM property_images WHERE property_id = ? ORDER BY image_id'
+);
+$images->bind_param('i', $id);
+$images->execute();
+$photos = $images->get_result();
 ?>
 
 <!DOCTYPE html>
@@ -76,7 +82,15 @@ if (!$room) {
 
         <div class="detail-card">
             <div class="detail-img">
-                <i class="fa-solid fa-building"></i>
+                <?php if ($photos->num_rows): ?>
+                    <?php while ($photo = $photos->fetch_assoc()): ?>
+                        <a href="<?= escape($photo['image_path']) ?>" target="_blank" rel="noopener">
+                            <img src="<?= escape($photo['image_path']) ?>" alt="<?= escape($room['title']) ?>">
+                        </a>
+                    <?php endwhile; ?>
+                <?php else: ?>
+                    <i class="fa-solid fa-building"></i>
+                <?php endif; ?>
             </div>
             <div class="detail-body">
                 <div class="detail-header">

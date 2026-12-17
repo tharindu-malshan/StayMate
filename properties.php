@@ -7,7 +7,10 @@ require_once __DIR__ . '/includes/db.php';
 // Get approved properties from the database
 $sql = "SELECT
             properties.*,
-            room_types.type_name
+            room_types.type_name,
+            (SELECT image_path FROM property_images
+             WHERE property_id = properties.property_id
+             ORDER BY image_id LIMIT 1) AS cover_photo
 
         FROM properties
 
@@ -268,7 +271,11 @@ if (
 
                     <div class="property-img">
 
-                        <i class="fa-solid fa-building"></i>
+                        <?php if ($room['cover_photo']): ?>
+                            <img src="<?= escape($room['cover_photo']) ?>" alt="<?= escape($room['title']) ?>" loading="lazy">
+                        <?php else: ?>
+                            <i class="fa-solid fa-building"></i>
+                        <?php endif; ?>
 
                         <span class="badge">
 

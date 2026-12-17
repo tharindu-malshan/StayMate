@@ -76,6 +76,8 @@ $properties = $query->get_result();
 
         <h1>My Properties</h1>
 
+        <?php require __DIR__ . '/parts/messages.php'; ?>
+
         <p>View your property listings.</p>
 
         <a href="add-property.php">
@@ -125,6 +127,13 @@ $properties = $query->get_result();
                             <?= escape($property['approval_status']) ?>
                         </p>
 
+                        <a class="edit-property" href="add-property.php?id=<?= (int) $property['property_id'] ?>">Edit Property</a>
+                        <form method="post" action="owner/delete_property.php"
+                              onsubmit="return confirm('Delete this property from your listings?')">
+                            <input type="hidden" name="csrf_token" value="<?= escape($_SESSION['csrf_token']) ?>">
+                            <input type="hidden" name="property_id" value="<?= (int) $property['property_id'] ?>">
+                            <button type="submit" class="delete-property">Delete Property</button>
+                        </form>
                     </article>
 
                 <?php endwhile; ?>

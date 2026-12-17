@@ -78,6 +78,37 @@ body {
     font-size: 14px;
 }
 
+.profile-card > p, .profile-form label {
+    display: block;
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+}
+
+.profile-form input {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px;
+    border: 1px solid #ccd1df;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.profile-button {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    padding: 12px;
+    background: #5145ad;
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
 .back-link {
     display: block;
     text-align: center;
